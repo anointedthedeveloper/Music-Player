@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Player</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="background-animation"></div>
+    <div class="drag-drop-overlay" id="drag-drop-overlay">
+        <div class="drop-zone-content">
+            <i class="fas fa-cloud-upload-alt"></i>
+            <h3>Drop your music files anywhere</h3>
+            <p>Release to add to playlist</p>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="music-player-container">
+            <div class="music-player">
+                <div class="player-header">
+                    <h1><i class="fas fa-music"></i> Music Player</h1>
+                    <p>Your personal music experience</p>
+                    <div class="developer-credit">
+                        Developed by <a href="https://github.com/anointedthedeveloper" target="_blank">anointedthedeveloper</a>
+                    </div>
+                </div>
+                
+                <div class="album-art">
+                    <div class="music-icon-default">
+                        <i class="fas fa-music"></i>
+                    </div>
+                    <div class="visualizer">
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                    </div>
+                </div>
+                
+                <div class="song-info">
+                    <h2 id="song-title">No Song Selected</h2>
+                    <p id="song-artist">Upload music to get started</p>
+                </div>
+                
+                <div class="audio-status" id="audio-status">
+                    Ready to play music
+                </div>
+                
+                <div class="progress-area">
+                    <div class="progress-bar" id="progress-bar">
+                        <div class="progress" id="progress"></div>
+                    </div>
+                    <div class="timer">
+                        <span class="current" id="current-time">0:00</span>
+                        <span class="duration" id="duration">0:00</span>
+                    </div>
+                </div>
+                
+                <div class="controls">
+                    <i class="fas fa-random" id="shuffle-btn" title="Shuffle"></i>
+                    <i class="fas fa-step-backward" id="prev-btn"></i>
+                    <div class="play-pause-container">
+                        <i class="fas fa-play-circle" id="play-btn"></i>
+                    </div>
+                    <i class="fas fa-step-forward" id="next-btn"></i>
+                    <i class="fas fa-redo" id="repeat-btn" title="Repeat"></i>
+                </div>
+                
+                <div class="volume-control">
+                    <i class="fas fa-volume-mute" id="mute-btn"></i>
+                    <div class="volume-slider" id="volume-slider">
+                        <div class="volume-progress" id="volume-progress"></div>
+                        <div class="volume-handle" id="volume-handle"></div>
+                    </div>
+                    <i class="fas fa-volume-up"></i>
+                </div>
+
+                <div class="upload-controls">
+                    <div class="upload-area" id="upload-area">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Click to upload or drop files anywhere</p>
+                        <input type="file" id="file-input" accept="audio/*" multiple>
+                    </div>
+                    <button id="clear-btn" class="clear-button">
+                        <i class="fas fa-trash"></i> Clear All Songs
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="playlist-container">
+            <div class="playlist-header">
+                <h3><i class="fas fa-list"></i> Playlist <span id="playlist-count">(0 songs)</span></h3>
+                <div class="playlist-actions">
+                    <button id="shuffle-playlist" class="action-btn">
+                        <i class="fas fa-random"></i> Shuffle All
+                    </button>
+                </div>
+            </div>
+            <div class="playlist" id="playlist">
+                <div class="empty-playlist" id="empty-playlist">
+                    <i class="fas fa-music"></i>
+                    <p>Your playlist is empty</p>
+                    <p class="hint">Drag and drop music files anywhere to add them</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Hidden audio element -->
+    <audio id="audio" class="audio-element"></audio>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
